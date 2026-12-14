@@ -28,11 +28,7 @@ MovieManager/
 └── MovieManager.csproj     # .NET 项目配置与 WebView2 依赖引用
 ```
 
-### 1. 直接使用（推荐）
-1. 前往右侧 [Releases](../../releases) 页面下载最新编译的压缩包，解压后直接双击 `CineFolio.exe` 即可运行。
-2. **运行环境说明**：当前发布包为框架依赖版（体积轻量），需要系统已具备 **Windows 10/11 自带的 WebView2 Runtime** 环境；若双击无法启动，请先下载并安装微软官方的 **[.NET Desktop Runtime](https://dotnet.microsoft.com/zh-cn/download/dotnet)**。
-
-## 🚀 快速开始
+###  🚀 快速开始
 
 ### 1. 直接使用（推荐）
 前往右侧 [Releases](../../releases) 页面下载最新编译的压缩包，解压后直接双击 `MovieManager.exe` 即可运行（需 Windows 10/11 系统自带的 WebView2 Runtime 环境）。
