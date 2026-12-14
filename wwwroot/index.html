@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>本地电影管理器</title>
+<link rel="stylesheet" href="style.css">
+<script src="data.js"></script>
+</head>
+<body>
+<div id="app">
+  <!-- 顶部工具栏 -->
+  <header id="topbar">
+    <div class="brand">🎬 本地电影</div>
+    <div class="crumb"><span id="cur-cat">全部影片</span> <span class="muted" id="cur-count">共 0 部</span></div>
+    <div class="tools">
+      <select id="scope" title="搜索范围">
+        <option value="片名" selected>片名</option>
+        <option value="演员">演员</option>
+        <option value="导演">导演</option>
+        <option value="简介">简介</option>
+        <option value="全域">全域</option>
+      </select>
+      <input id="q" placeholder="搜索片名…" autocomplete="off">
+      <label class="chk"><input type="checkbox" id="fav-top"> ⭐收藏置顶</label>
+      <div class="view-switch">
+        <button data-view="grid" title="卡片视图">▦</button>
+        <button class="on" data-view="list" title="列表视图">☰</button>
+      </div>
+      <button id="btn-config-cat" title="重新按文件名推断分类">🔄 推断分类</button>
+      <button id="btn-set-pot" title="设置播放器路径">⚙️ 播放器</button>
+      <span class="tip" id="pot-tip"></span>
+    </div>
+  </header>
+
+  <!-- 横向分类栏（自动换行） -->
+  <nav id="catbar">
+    <div class="cat-wrap">
+      <div class="nav-item on" data-cat="__all"><span class="ni">📚</span>全部影片<span class="cnt" id="cnt-all">0</span></div>
+      <div class="nav-item" data-cat="__fav"><span class="ni">⭐</span>个人收藏<span class="cnt" id="cnt-fav">0</span></div>
+      <div class="nav-item" data-cat="__uncat"><span class="ni">🏷️</span>未分类<span class="cnt" id="cnt-uncat">0</span></div>
+      <div id="genre-nav"></div>
+      <div id="region-nav"></div>
+    </div>
+  </nav>
+
+  <!-- 列表视图表头（可点击排序） -->
+  <div id="list-head">
+    <div class="lh-cell" data-sort="title">片名 <span class="arrow"></span></div>
+    <div class="lh-cell" data-sort="year" title="发行日期">发行 <span class="arrow"></span></div>
+    <div class="lh-cell" data-sort="mtime" title="文件保存日期">保存日期 <span class="arrow"></span></div>
+    <div class="lh-cell" data-sort="director">导演 <span class="arrow"></span></div>
+    <div class="lh-cell" data-sort="actors">演员 <span class="arrow"></span></div>
+    <div class="lh-cell" data-sort="size">大小 <span class="arrow"></span></div>
+    <div class="lh-cell lh-op">操作</div>
+  </div>
+
+  <div id="grid" style="display:none"></div>
+  <div id="list"></div>
+  <div id="empty" class="empty" style="display:none">没有符合条件的影片</div>
+</div>
+
+<!-- 详情弹窗 -->
+<div id="modal" class="modal" style="display:none">
+  <div class="modal-bg" onclick="closeModal()"></div>
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

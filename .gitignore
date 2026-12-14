@@ -1,0 +1,17 @@
+# Visual Studio 与编译缓存
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# 本地备份目录与测试数据
+bak/
+*.db
+*.sqlite
+*.sqlite3
+
+# 发布输出目录与压缩包
+publish/
+publish_release/
+*.zip
